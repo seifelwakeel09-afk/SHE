@@ -1,0 +1,401 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>عيلة الشيوخ | AL SHYOUKH</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap');
+
+*{box-sizing:border-box}
+body{
+ margin:0;background:#071323;color:white;
+ font-family:Cairo,Arial,sans-serif;
+}
+header{
+ background:#091a30;border-bottom:1px solid #b99b4b;
+ padding:15px 6%;display:flex;align-items:center;
+ justify-content:space-between;flex-wrap:wrap;gap:12px;
+}
+.logo{font-size:23px;font-weight:900;color:#e2c16b}
+.logo small{display:block;font-size:10px;letter-spacing:3px;color:#9bb7d4}
+nav{display:flex;gap:15px;flex-wrap:wrap}
+button,a{cursor:pointer;font-family:inherit}
+nav button{
+ background:none;border:0;color:white;font-size:14px
+}
+nav button:hover{color:#e2c16b}
+.hero{
+ min-height:470px;padding:75px 20px;text-align:center;
+ display:flex;flex-direction:column;justify-content:center;
+ background:radial-gradient(ellipse,#164477 0%,#0b1d34 55%,#071323 100%);
+}
+.symbol{
+ width:110px;height:110px;border:2px solid #d7b85e;
+ border-radius:50%;margin:0 auto 20px;
+ display:grid;place-items:center;font-size:65px;color:#e4c36d;
+ box-shadow:0 0 35px #d7b85e33;
+}
+h1{font-size:clamp(30px,5vw,52px);margin:10px}
+h1 span,h2 span{color:#e4c36d}
+.hero p{color:#b9c8d9}
+.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:20px}
+.btn{
+ padding:12px 23px;border:0;border-radius:9px;
+ background:#176fbe;color:white;font-weight:800;
+}
+.btn:hover{filter:brightness(1.2)}
+.gold{background:#c5a54e;color:#101827}
+.dark{background:#172b43;border:1px solid #49617b}
+.red{background:#a52e3b}
+.green{background:#14764e}
+.yellow{background:#8a6a1c}
+section{padding:55px 7%;max-width:1100px;margin:auto}
+.heading{text-align:center;margin-bottom:25px}
+.heading h2{font-size:30px;margin:5px}
+.heading p{color:#aabbd0}
+.panel{
+ background:#0d2037;border:1px solid #294765;
+ border-radius:14px;padding:23px;margin:20px auto;
+ max-width:760px;
+}
+label{display:block;margin-bottom:16px;font-weight:700;font-size:14px}
+input,textarea{
+ display:block;width:100%;margin-top:8px;
+ padding:13px;border-radius:8px;border:1px solid #35516e;
+ background:#071626;color:white;font:inherit;outline:none;
+}
+input:focus,textarea:focus{border-color:#d4b45e}
+textarea{min-height:90px;resize:vertical}
+.full{width:100%}
+.hidden{display:none!important}
+.message{text-align:center;color:#e3c36c;margin:12px 0}
+.codebox{
+ background:#071626;border:1px dashed #d4b45e;
+ padding:15px;border-radius:10px;text-align:center;margin:18px 0
+}
+.codebox strong{display:block;font-size:26px;color:#e4c36d;direction:ltr}
+.status{
+ display:inline-block;padding:5px 15px;border-radius:20px;font-weight:800
+}
+.pending{background:#604c17;color:#ffdf83}
+.accepted{background:#14563d;color:#8df0bd}
+.rejected{background:#652832;color:#ffadb4}
+.card{
+ background:#10253d;border:1px solid #35516e;
+ border-radius:12px;padding:18px;margin:14px 0
+}
+.card h3{color:#e4c36d;margin-top:0}
+.answer{background:#08192b;padding:12px;border-radius:8px;margin:8px 0}
+.answer b{display:block;color:#d9ba67}
+.card-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+footer{
+ text-align:center;padding:25px;background:#091a30;
+ color:#9eafc3;border-top:1px solid #294765;font-size:12px
+}
+.modal{
+ position:fixed;inset:0;background:#000c;z-index:10;
+ display:grid;place-items:center;padding:15px
+}
+.modal .panel{width:100%;max-width:420px;position:relative}
+.close{position:absolute;left:15px;top:8px;background:none;color:white;border:0;font-size:25px}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">عيلة الشيوخ
+  <small>AL SHYOUKH FAMILY</small>
+ </div>
+ <nav>
+  <button onclick="go('home')">الرئيسية</button>
+  <button onclick="go('apply')">التقديم</button>
+  <button onclick="go('track')">متابعة طلبي</button>
+  <button onclick="openOwner()">OWNER</button>
+ </nav>
+</header>
+
+<div class="hero" id="home">
+ <div class="symbol">ش</div>
+ <h1>أهلاً بيك في <span>عيلة الشيوخ</span></h1>
+ <h2>أنت شيوخ مش حد</h2>
+ <p>الاحترام والالتزام والرجولة وروح الفريق أساس العيلة.</p>
+ <div class="actions">
+  <button class="btn gold" onclick="go('apply')">تقديم على الشيوخ</button>
+  <button class="btn dark" onclick="discord()">دخول ديسكورد</button>
+ </div>
+</div>
+
+<section>
+ <div class="heading">
+  <h2>الشيوخ <span>مش لأي حد</span></h2>
+  <p>اسم العيلة مسؤولية، واللي يدخل معانا لازم يكون قد الكلمة.</p>
+ </div>
+</section>
+
+<section id="apply" class="hidden">
+ <div class="heading">
+  <h2>تقديم على <span>الشيوخ</span></h2>
+  <p>جاوب على جميع الأسئلة وانتظر مراجعة طلبك.</p>
+ </div>
+ <form class="panel" id="applyForm">
+  <label>اسمك داخل FiveM
+   <input name="name" required maxlength="60">
+  </label>
+  <label>اسمك أو ID الديسكورد
+   <input name="discord" required maxlength="80">
+  </label>
+  <label>1- ما هي خبرتك في رول بلاي؟
+   <textarea name="q1" required maxlength="1200"></textarea>
+  </label>
+  <label>2- كنت في عصابة قبل كده؟ لو آه اي هي؟
+   <textarea name="q2" required maxlength="1200"></textarea>
+  </label>
+  <label>3- تواجدك قد ايه في العصابة وتفاعلك؟
+   <textarea name="q3" required maxlength="1200"></textarea>
+  </label>
+  <label>4- هل تعرف تتحمل التكليفات وتكون متعاون؟
+   <textarea name="q4" required maxlength="1200"></textarea>
+  </label>
+  <label>5- لو في سيناريو أو موقف مهم هتقدر تكون متواجد؟
+   <textarea name="q5" required maxlength="1200"></textarea>
+  </label>
+  <button class="btn gold full" type="submit">إرسال طلب التقديم</button>
+  <p id="applyMsg" class="message"></p>
+ </form>
+ <div id="success" class="panel hidden">
+  <h2 style="text-align:center;color:#e4c36d">تم إرسال طلبك بنجاح!</h2>
+  <p style="text-align:center">احتفظ بكود التقديم الخاص بك لمتابعة الطلب.</p>
+  <div class="codebox">
+   <strong id="createdCode"></strong>
+   <button class="btn dark" onclick="copyCode()">نسخ الكود</button>
+  </div>
+  <button class="btn gold full" onclick="go('track')">متابعة طلبي</button>
+ </div>
+</section>
+
+<section id="track" class="hidden">
+ <div class="heading">
+  <h2>متابعة <span>طلبك</span></h2>
+  <p>اكتب كود التقديم الخاص بك لمعرفة الحالة.</p>
+ </div>
+ <div class="panel">
+  <label>كود التقديم الخاص بك
+   <input id="trackCode" placeholder="SH-XXXXXXXX">
+  </label>
+  <button class="btn gold full" onclick="trackApplication()">عرض حالة الطلب</button>
+  <div id="trackResult" class="message"></div>
+ </div>
+</section>
+
+<section id="ownerPanel" class="hidden">
+ <div class="heading">
+  <h2>لوحة <span>الأونر</span></h2>
+  <p>إدارة ومراجعة طلبات أفراد العيلة.</p>
+ </div>
+ <div class="panel">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+   <b>طلبات التقديم</b>
+   <button class="btn dark" onclick="renderApplications()">تحديث</button>
+  </div>
+  <p id="count" class="message"></p>
+  <div id="applicationsList"></div>
+  <button class="btn red full" onclick="logout()">تسجيل خروج</button>
+ </div>
+</section>
+
+<footer>
+ عيلة الشيوخ | AL SHYOUKH FAMILY
+ <br>FiveM Roleplay
+</footer>
+
+<div id="loginModal" class="modal hidden">
+ <div class="panel">
+  <button class="close" onclick="closeOwner()">×</button>
+  <div class="heading">
+   <h2>دخول <span>الأونر</span></h2>
+   <p>هذه المنطقة مخصصة للإدارة.</p>
+  </div>
+  <label>كلمة مرور الأونر
+   <input type="password" id="ownerPassword" placeholder="اكتب كلمة المرور">
+  </label>
+  <button class="btn gold full" onclick="login()">دخول</button>
+  <p id="loginMsg" class="message"></p>
+ </div>
+</div>
+
+<script>
+/* إعدادات النسخة التجريبية المحلية */
+const OWNER_PASSWORD = "SHYOUKH-OWNER-2026";
+const DISCORD_LINK = "";
+
+let applications = JSON.parse(localStorage.getItem("shyoukh_apps") || "[]");
+let currentCode = "";
+
+function save(){
+ localStorage.setItem("shyoukh_apps",JSON.stringify(applications));
+}
+function go(id){
+ ["apply","track","ownerPanel"].forEach(x=>document.getElementById(x).classList.add("hidden"));
+ if(id!=="home") document.getElementById(id).classList.remove("hidden");
+ document.getElementById(id==="home"?"home":id).scrollIntoView({behavior:"smooth"});
+}
+function discord(){
+ if(DISCORD_LINK) window.open(DISCORD_LINK,"_blank");
+ else alert("سيتم إضافة رابط ديسكورد العيلة لاحقاً.");
+}
+function makeCode(){
+ let code;
+ do{
+  code="SH-"+Math.random().toString(36).substring(2,10).toUpperCase();
+ }while(applications.some(a=>a.code===code));
+ return code;
+}
+document.getElementById("applyForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ const f=new FormData(this);
+ const app={
+  id:Date.now().toString()+Math.random().toString(36).slice(2),
+  code:makeCode(),
+  name:f.get("name").trim(),
+  discord:f.get("discord").trim(),
+  answers:{
+   q1:f.get("q1").trim(),
+   q2:f.get("q2").trim(),
+   q3:f.get("q3").trim(),
+   q4:f.get("q4").trim(),
+   q5:f.get("q5").trim()
+  },
+  status:"pending",
+  date:new Date().toLocaleString("ar-EG")
+ };
+ applications.push(app);
+ save();
+ currentCode=app.code;
+ document.getElementById("createdCode").textContent=app.code;
+ document.getElementById("success").classList.remove("hidden");
+ document.getElementById("applyMsg").textContent="";
+ this.reset();
+ document.getElementById("success").scrollIntoView({behavior:"smooth"});
+});
+function copyCode(){
+ navigator.clipboard?.writeText(currentCode)
+ .then(()=>alert("تم نسخ كود التقديم"))
+ .catch(()=>alert("كودك: "+currentCode));
+}
+function trackApplication(){
+ const code=document.getElementById("trackCode").value.trim().toUpperCase();
+ const app=applications.find(a=>a.code===code);
+ const result=document.getElementById("trackResult");
+ result.replaceChildren();
+ if(!app){
+  result.textContent="كود التقديم غير صحيح أو غير موجود.";
+  return;
+ }
+ const labels={
+  pending:["قيد المراجعة","pending"],
+  accepted:["تم قبولك","accepted"],
+  rejected:["تم رفض طلبك","rejected"]
+ };
+ const [label,cls]=labels[app.status];
+ const title=document.createElement("h3");
+ title.textContent=app.name;
+ const pill=document.createElement("span");
+ pill.className="status "+cls;
+ pill.textContent=label;
+ const date=document.createElement("p");
+ date.textContent="تاريخ التقديم: "+app.date;
+ result.append(title,pill,date);
+ if(app.status==="accepted"){
+  const p=document.createElement("p");
+  p.textContent="مبروك! تم قبولك. ادخل سيرفر ديسكورد العيلة.";
+  result.append(p);
+ }
+}
+function openOwner(){
+ document.getElementById("loginModal").classList.remove("hidden");
+}
+function closeOwner(){
+ document.getElementById("loginModal").classList.add("hidden");
+}
+function login(){
+ const password=document.getElementById("ownerPassword").value;
+ if(password!==OWNER_PASSWORD){
+  document.getElementById("loginMsg").textContent="كلمة المرور خطأ.";
+  return;
+ }
+ closeOwner();
+ document.getElementById("ownerPassword").value="";
+ go("ownerPanel");
+ renderApplications();
+}
+function logout(){
+ document.getElementById("ownerPanel").classList.add("hidden");
+ go("home");
+}
+function renderApplications(){
+ applications=JSON.parse(localStorage.getItem("shyoukh_apps") || "[]");
+ const list=document.getElementById("applicationsList");
+ list.replaceChildren();
+ document.getElementById("count").textContent="عدد الطلبات: "+applications.length;
+ if(!applications.length){
+  list.textContent="لا توجد طلبات تقديم حتى الآن.";
+  return;
+ }
+ applications.slice().reverse().forEach(app=>{
+  const card=document.createElement("div");
+  card.className="card";
+  const h=document.createElement("h3");
+  h.textContent=app.name+" | "+app.code;
+  const d=document.createElement("p");
+  d.textContent="Discord: "+app.discord+" | "+app.date;
+  const status=document.createElement("span");
+  const labels={pending:["قيد المراجعة","pending"],accepted:["تم قبولك","accepted"],rejected:["تم رفض طلبك","rejected"]};
+  status.className="status "+labels[app.status][1];
+  status.textContent=labels[app.status][0];
+  card.append(h,d,status);
+  const questions=[
+   ["خبرة الرول بلاي","q1"],
+   ["العصابات السابقة","q2"],
+   ["التواجد والتفاعل","q3"],
+   ["التكليفات والتعاون","q4"],
+   ["التواجد في السيناريوهات","q5"]
+  ];
+  questions.forEach(([title,key])=>{
+   const answer=document.createElement("div");
+   answer.className="answer";
+   const b=document.createElement("b");
+   b.textContent=title;
+   const p=document.createElement("span");
+   p.textContent=app.answers[key];
+   answer.append(b,p);
+   card.append(answer);
+  });
+  const actions=document.createElement("div");
+  actions.className="card-actions";
+  [
+   ["accepted","قبول الطلب","green"],
+   ["rejected","رفض الطلب","red"],
+   ["pending","إعادة للمراجعة","yellow"]
+  ].forEach(([value,text,cls])=>{
+   const btn=document.createElement("button");
+   btn.className="btn "+cls;
+   btn.textContent=text;
+   btn.onclick=()=>{
+    const index=applications.findIndex(x=>x.id===app.id);
+    if(index!==-1){
+     applications[index].status=value;
+     save();
+     renderApplications();
+    }
+   };
+   actions.append(btn);
+  });
+  card.append(actions);
+  list.append(card);
+ });
+}
+</script>
+</body>
+</html>
